@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #0D0E12;
+    color: #F3F4F6;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+@keyframes subtle-ring-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  70% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+}
+
+@keyframes dice-tumble {
+  0% {
+    transform: rotateX(0deg) rotateY(0deg) scale(1);
+  }
+  25% {
+    transform: rotateX(140deg) rotateY(90deg) scale(1.06);
+  }
+  50% {
+    transform: rotateX(270deg) rotateY(210deg) scale(0.96);
+  }
+  75% {
+    transform: rotateX(340deg) rotateY(300deg) scale(1.04);
+  }
+  100% {
+    transform: rotateX(360deg) rotateY(360deg) scale(1);
+  }
+}
+
+@keyframes token-hop {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  45% {
+    transform: translateY(-18%) scale(1.1);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-ring-pulse {
+  animation: subtle-ring-pulse 1.35s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-dice-tumble {
+  animation: dice-tumble 0.34s cubic-bezier(0.25, 0.8, 0.25, 1) infinite;
+}
+
+.animate-token-hop {
+  animation: token-hop 115ms ease-out;
+}
+
+/* Custom subtle scrollbar for move log */
+.obsidian-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.obsidian-scroll::-webkit-scrollbar-track {
+  background: #121419;
+}
+.obsidian-scroll::-webkit-scrollbar-thumb {
+  background: #272A35;
+  border-radius: 3px;
+}
+.obsidian-scroll::-webkit-scrollbar-thumb:hover {
+  background: #353947;
+}
